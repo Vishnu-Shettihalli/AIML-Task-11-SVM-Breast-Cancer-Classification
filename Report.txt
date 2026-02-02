@@ -1,0 +1,21 @@
+SVM Breast Cancer Classification – Task Report
+
+In this task, I worked on building a breast cancer classification model using Support Vector Machines (SVM). The main goal of the task was to understand how kernel-based classifiers work and how model performance can be improved through scaling and hyperparameter tuning.
+
+I started by loading the breast cancer dataset provided by scikit-learn and explored the features and target labels. This step helped me understand the structure of the dataset and the meaning of malignant and benign classes. I also checked the class distribution to ensure that the data was not heavily imbalanced.
+
+Next, I applied feature scaling using StandardScaler. I learned that scaling is extremely important for SVMs because they rely on distance calculations and margin maximization. Without scaling, features with larger values can dominate the model and lead to poor performance.
+
+After preprocessing, I split the dataset into training and testing sets using stratified sampling. This ensured that both sets had similar class distributions and allowed for a fair evaluation of the model.
+
+I then trained a baseline SVM model using a linear kernel. This model served as a reference point for comparison. While the linear SVM performed reasonably well, I understood that medical datasets often contain non-linear patterns.
+
+To capture these patterns, I trained another SVM using the RBF kernel. The RBF kernel improved performance, which confirmed that the relationship between features and classes was not purely linear.
+
+To further improve the model, I used GridSearchCV to tune the hyperparameters C and gamma. This step helped me understand how model complexity and margin control affect generalization. The tuned model achieved better cross-validation and test performance compared to the default settings.
+
+For evaluation, I used a confusion matrix and classification report instead of relying only on accuracy. I learned that in medical classification problems, false negatives are more critical than false positives. I also plotted the ROC curve and calculated the AUC score to evaluate the model across different decision thresholds.
+
+Finally, I saved the trained pipeline (scaler and SVM together) using joblib. This step taught me the importance of reproducibility and how models can be reused without retraining.
+
+Overall, this task helped me gain a clear understanding of SVM theory, kernel functions, the importance of preprocessing, and proper evaluation techniques in real-world machine learning problems.
